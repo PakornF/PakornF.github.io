@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakorn Fudulyawajananont, software engineering student</title>
+  <meta name="description" content="Portfolio of Pakorn Fudulyawajananont, a Software and Knowledge Engineering student at Kasetsart University working on computer vision and backend development.">
+  <meta property="og:title" content="Pakorn Fudulyawajananont">
+  <meta property="og:description" content="Computer vision and backend development. Software and Knowledge Engineering student at Kasetsart University, Bangkok.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b5a4e'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' fill='none' stroke='%23ffd23f' stroke-width='3'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Change these colours to restyle the whole page */
+    :root {
+      --green: #0b5a4e;
+      --green-deep: #084338;
+      --yellow: #ffd23f;
+      --mint: #d5ebe3;
+      --ink: #14302a;
+      --ink-soft: #48635c;
+      --line: #c9dad4;
+      --paper: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Bai Jamjuree", "Trebuchet MS", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+    a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 3px; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .hero :focus-visible { outline-color: #fff; }
+
+    .wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+
+    /* Hero */
+    .hero { background: var(--green); color: #fff; }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.75rem;
+      padding-block: 1.5rem;
+      font-weight: 500;
+    }
+    .nav a { padding-block: 0.25rem; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+      gap: 3rem 4.5rem;
+      align-items: center;
+      padding-block: 2.5rem 5rem;
+    }
+    h1 {
+      font-size: clamp(3.25rem, 8.5vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 0.95;
+    }
+    .surname {
+      margin-top: 0.9rem;
+      font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .intro { max-width: 34rem; margin-top: 1.75rem; font-size: 1.1875rem; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+    .button {
+      padding: 0.7rem 1.25rem;
+      border: 2px solid var(--yellow);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button.main { background: var(--yellow); color: var(--ink); }
+    .button:hover { background: #fff; border-color: #fff; color: var(--ink); }
+
+    /* Seat map */
+    .room { background: var(--green-deep); padding: 1.25rem; }
+    .board { height: 0.5rem; margin: 0 18% 1.25rem; background: var(--mint); }
+    .seats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+    .seat {
+      position: relative;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .seat svg { display: block; width: 100%; height: 100%; }
+    .seat .chair { fill: #2d7a6c; }
+    .seat .person { fill: var(--mint); }
+    .seat .box { fill: none; stroke: var(--yellow); stroke-width: 4; }
+    .seat:hover .chair { fill: #3c9180; }
+    .seat[aria-pressed="true"] .box,
+    .seat[aria-pressed="false"] .person { display: none; }
+
+    .count { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 600; }
+    .room-note { margin-top: 0.25rem; color: var(--mint); font-size: 0.9375rem; line-height: 1.5; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .seat .box {
+        transform-origin: center;
+        animation: detect 0.35s calc(0.4s + var(--i) * 45ms) ease-out backwards;
+      }
+      .seats.ready .box { animation-delay: 0s; }
+      @keyframes detect { from { opacity: 0; transform: scale(1.35); } }
+    }
+
+    /* Sections */
+    section { padding-block: 5rem; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { margin-bottom: 2.5rem; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; }
+    h3 { font-size: 1.5rem; font-weight: 600; }
+    .soft { color: var(--ink-soft); }
+
+    .project { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 1rem 4rem; }
+    .project + .project { margin-top: 3.5rem; }
+    .project .soft { margin-top: 0.5rem; }
+    .project-body { max-width: 40rem; }
+    .project-body p { font-size: 1.1875rem; font-weight: 500; line-height: 1.5; }
+    .project-body ul { margin: 1rem 0 0; padding-left: 1.1rem; list-style: square; }
+    .project-body li + li { margin-top: 0.35rem; }
+    .project-body li::marker { color: var(--green); }
+
+    .now { background: var(--mint); }
+    .now-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4.5rem; }
+    .now .soft { margin-block: 0.4rem 0.9rem; color: #35524a; }
+
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 4.5rem; }
+    .awards li + li { margin-top: 1.35rem; }
+    .awards strong { display: block; font-weight: 600; line-height: 1.4; }
+    .skills dt { font-weight: 600; }
+    .skills dd + dt { margin-top: 1.35rem; }
+
+    footer { padding-block: 4.5rem; background: var(--green); color: #fff; }
+    footer h2 { margin-bottom: 1rem; }
+    footer p { max-width: 36rem; }
+    footer :focus-visible { outline-color: #fff; }
+
+    @media (max-width: 54rem) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem 3.5rem; }
+      .project, .now-grid, .facts { grid-template-columns: minmax(0, 1fr); }
+      section { padding-block: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero-grid wrap">
+      <div>
+        <h1>Pakorn</h1>
+        <p class="surname">Fudulyawajananont</p>
+        <p class="intro">I study Software and Knowledge Engineering at Kasetsart University in Bangkok. I train computer vision models and build the backends that put AI to work.</p>
+        <div class="actions">
+          <a class="button main" href="mailto:pfudul@gmail.com">Email me</a>
+          <a class="button" href="https://github.com/PakornF">See my GitHub</a>
+        </div>
+      </div>
+
+      <div class="room">
+        <div class="board" aria-hidden="true"></div>
+        <div class="seats" id="seats" role="group" aria-label="Seat map"></div>
+        <p class="count" id="count" aria-live="polite">Find the empty seats</p>
+        <p class="room-note">Select a seat to fill or empty it. This is a sketch of the idea behind the YOLOv8s empty-seat detector I trained, which helped win 1st Runner-up at AI Robotics Challenge 2026.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+
+        <article class="project">
+          <div>
+            <h3><a href="https://github.com/SW-Process/TOR_website">TOR Checker</a></h3>
+            <p class="soft">Backend developer, Aug to Nov 2026</p>
+            <p class="soft">Express, TypeScript, MongoDB, Gemini, Docker</p>
+          </div>
+          <div class="project-body">
+            <p>A platform that summarises Bangkok software tenders with AI, built in a 3-person Scrum team.</p>
+            <ul>
+              <li>Developed vendor notifications and an email digest of newly matching notices.</li>
+              <li>Added password reset by email, security headers, and admin alerts for failed data pipeline runs.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3><a href="https://github.com/PakornF/Cithara">Cithara</a></h3>
+            <p class="soft">Full stack developer, Mar to Apr 2026</p>
+            <p class="soft">Django, Next.js, TypeScript, Tailwind CSS</p>
+          </div>
+          <div class="project-body">
+            <p>A web app for creating, managing and sharing personalised AI-generated songs.</p>
+            <ul>
+              <li>Used the Strategy pattern to switch between a mock generator and the Suno AI API, with 22 unit tests.</li>
+              <li>Added sign-in with email codes, Google OAuth and JWT, plus public share links.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <h3><a href="https://github.com/BossPattadon/Study-Environment-Monitoring">Study Environment Monitoring</a></h3>
+            <p class="soft">ML and backend developer, Mar to Apr 2026</p>
+            <p class="soft">Express, MySQL, TensorFlow.js</p>
+          </div>
+          <div class="project-body">
+            <p>A co-built IoT system that scores how good a room is for studying, from 0 to 100, in real time.</p>
+            <ul>
+              <li>Built Decision Tree and Random Forest regressors from scratch, and an MLP in TensorFlow.js for forecasts.</li>
+              <li>Developed the REST API that scores each reading, using more than 13,000 sensor readings.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="now">
+      <div class="wrap">
+        <h2>Research</h2>
+        <div class="now-grid">
+          <div>
+            <h3>RobotCitizens Research Laboratory</h3>
+            <p class="soft">Vision sub-team trainee, Kasetsart University, since Nov 2026</p>
+            <p>I'm working on image processing with OpenCV, which will be integrated with ROS for the robot's perception.</p>
+          </div>
+          <div>
+            <h3>Nara Institute of Science and Technology</h3>
+            <p class="soft">Incoming research intern, Japan, Jun to Aug 2027</p>
+            <p>At the Ubiquitous Computing Systems Lab, I'll research how to recognise household activities from audio while protecting privacy, using CLAP and domain adaptation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background">
+      <div class="wrap facts">
+        <div>
+          <h2>Awards and certifications</h2>
+          <ul class="awards">
+            <li><strong>1st Runner-up, AI Robotics Challenge</strong><span class="soft">2026</span></li>
+            <li><strong>Best Effort Award, GreenMind AI Hackathon</strong><span class="soft">CMKL University and ExxonMobil, Oct 2026</span></li>
+            <li><strong>HUAWEI CLOUD Certified Developer Associate, AI and Cloud Native</strong><span class="soft">Two certifications, Sep 2026</span></li>
+            <li><strong>Academic Excellence Award</strong><span class="soft">Faculty of Engineering, Kasetsart University, academic year 2024</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Skills</h2>
+          <dl class="skills">
+            <dt>Programming</dt>
+            <dd class="soft">Python, C++, JavaScript, TypeScript</dd>
+            <dt>Web and backend</dt>
+            <dd class="soft">Express, Django, Next.js, MySQL, MongoDB, Docker, Git</dd>
+            <dt>AI and vision</dt>
+            <dd class="soft">PyTorch, YOLO, OpenCV</dd>
+            <dt>Languages</dt>
+            <dd class="soft">Thai (native), English (fluent), Japanese and Mandarin (conversational)</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>The best way to reach me is by email. Away from code, I like badminton, photography, and meeting people from other cultures.</p>
+      <div class="actions">
+        <a class="button main" href="mailto:pfudul@gmail.com">pfudul@gmail.com</a>
+        <a class="button" href="https://github.com/PakornF">github.com/PakornF</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Starting layout of the room: 1 = someone is sitting, 0 = empty
+    const layout = [
+      1, 0, 1, 1, 0,
+      1, 1, 0, 1, 1,
+      0, 1, 1, 0, 1,
+      1, 1, 0, 1, 1
+    ];
+
+    const seats = document.getElementById("seats");
+    const count = document.getElementById("count");
+
+    function updateCount() {
+      const empty = seats.querySelectorAll('[aria-pressed="false"]').length;
+      count.textContent = empty === 0
+        ? "No empty seats"
+        : `${empty} of ${layout.length} seats empty`;
+    }
+
+    layout.forEach((taken, i) => {
+      const seat = document.createElement("button");
+      seat.type = "button";
+      seat.className = "seat";
+      seat.style.setProperty("--i", i);
+      seat.setAttribute("aria-pressed", taken === 1);
+      seat.setAttribute("aria-label", `Seat ${i + 1} taken`);
+      seat.innerHTML = `
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect class="chair" x="24" y="26" width="52" height="44" rx="9"/>
+          <rect class="chair" x="20" y="75" width="60" height="9" rx="4.5"/>
+          <g class="person"><ellipse cx="50" cy="56" rx="33" ry="16"/><circle cx="50" cy="46" r="16" stroke="#084338" stroke-width="4"/></g>
+          <path class="box" d="M8 26V8h18M74 8h18v18M92 74v18H74M26 92H8V74"/>
+        </svg>`;
+      seat.addEventListener("click", () => {
+        seats.classList.add("ready");
+        seat.setAttribute("aria-pressed", seat.getAttribute("aria-pressed") !== "true");
+        updateCount();
+      });
+      seats.append(seat);
+    });
+
+    updateCount();
+  </script>
+</body>
+</html>
